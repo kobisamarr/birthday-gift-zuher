@@ -1,1 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap');
 
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f5f5;
+    perspective:1500px;
+    font-family:sans-serif;
+}
+
+.card-container{
+    position:relative;
+}
+
+#open-card{
+    display:none;
+}
+
+.card{
+    width:400px;
+    height:280px;
+    position:relative;
+    transform-style:preserve-3d;
+}
+
+/* bagian dalam */
+.card-inside{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:white;
+    border-radius:8px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.25),
+        inset 0 0 10px rgba(0,0,0,0.08);
+    display:flex;
+    align-items:center;
+    padding-left:40px;
+}
+
+/* cover depan */
+.card-cover{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        145deg,
+        #d10000,
+        #b30000
+    );
+    border-radius:8px;
+    cursor:pointer;
+    transform-origin:left;
+    transition:transform 1s ease;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.3),
+        inset 3px 3px 10px rgba(255,255,255,0.15);
+    z-index:2;
+}
+
+/* animasi buka */
+#open-card:checked ~ .card .card-cover{
+    transform:rotateY(-165deg);
+}
+
+/* tulisan */
+.message{
+    font-family:'Cormorant Garamond', serif;
+    font-size:2rem;
+    color:black;
+    max-width:260px;
+    line-height:1.2;
+}
+
+/* glitter silver heart */
+.heart{
+    width:90px;
+    height:90px;
+    position:relative;
+    transform:rotate(-45deg);
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 70% 40%, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 40% 80%, #ffffff 1px, transparent 2px),
+        linear-gradient(135deg, #f5f5f5, #c0c0c0, #eeeeee);
+
+    background-size:
+        18px 18px,
+        22px 22px,
+        20px 20px,
+        100% 100%;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.8),
+        0 0 25px rgba(220,220,220,0.6);
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:90px;
+    height:90px;
+    border-radius:50%;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 70% 40%, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 40% 80%, #ffffff 1px, transparent 2px),
+        linear-gradient(135deg, #f5f5f5, #c0c0c0, #eeeeee);
+}
+
+.heart::before{
+    top:-45px;
+    left:0;
+}
+
+.heart::after{
+    left:45px;
+    top:0;
+}
